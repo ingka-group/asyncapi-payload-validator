@@ -53,10 +53,13 @@ runs:
 
     - name: Configure JFrog server
       shell: bash
+      env:
+        JF_URL: ${{ inputs.jf-url }}
+        OIDC_TOKEN: ${{ steps.jfrog-login.outputs.oidc-token }}
       run: |
         jf c add artifactory \
-          --url="https://${{ inputs.jf-url }}" \
-          --access-token="${{ steps.jfrog-login.outputs.oidc-token }}" \
+          --url="https://${JF_URL}" \
+          --access-token="${OIDC_TOKEN}" \
           --interactive=false
 
     - name: Upload to Artifactory
