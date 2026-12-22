@@ -42,7 +42,7 @@ runs:
   using: "composite"
   steps:
     - name: Set up JFrog CLI
-      uses: jfrog/setup-jfrog-cli@v4
+      uses: jfrog/setup-jfrog-cli@5a4fbe1e30dbb570cc62d2513421c4b9bc3c9959
       id: jfrog-login
       env:
         JF_URL: https://${{ inputs.jf-url }}
